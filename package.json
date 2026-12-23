@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.8",
-    "hono": "^4.13.18"
+    "hono": "^4.13.26"
   },
   "devDependencies": {
     "@dnd-kit/core": "^6.3.1",
