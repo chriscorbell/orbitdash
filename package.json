@@ -26,11 +26,11 @@
     "hono": "^5.0.7"
   },
   "devDependencies": {
+    "@chriscorbell/motif": "^1.0.0",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@eslint/js": "^10.0.1",
-    "@fontsource-variable/geist": "^6.0.2",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

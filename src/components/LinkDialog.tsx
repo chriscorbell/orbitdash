@@ -1,3 +1,4 @@
+import { Button, Input, Switch } from "@chriscorbell/motif";
 import { ChevronDown, ImageOff, LoaderCircle, Search, Upload } from "lucide-react";
 import { type FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Board, Category, IconMatch, Link } from "../../shared/types.ts";
@@ -178,7 +179,7 @@ export function LinkDialog({ link, category, categories, onSaved, onClose }: Lin
             >
               <label className="field">
                 <span className="field-label">URL</span>
-                <input
+                <Input
                   className="input"
                   value={url}
                   onChange={(event) => setUrl(event.target.value)}
@@ -193,7 +194,7 @@ export function LinkDialog({ link, category, categories, onSaved, onClose }: Lin
               <div className="field-row">
                 <label className="field">
                   <span className="field-label">Name</span>
-                  <input
+                  <Input
                     className="input"
                     value={name}
                     onChange={(event) => setName(event.target.value)}
@@ -204,7 +205,7 @@ export function LinkDialog({ link, category, categories, onSaved, onClose }: Lin
                 <label className="field">
                   <span className="field-label">Category</span>
                   <span className="picker">
-                    <input
+                    <Input
                       ref={categoryInput}
                       className="input"
                       value={categoryName}
@@ -241,13 +242,7 @@ export function LinkDialog({ link, category, categories, onSaved, onClose }: Lin
               </div>
 
               <label className="switch-field">
-                <input
-                  type="checkbox"
-                  role="switch"
-                  className="switch"
-                  checked={newTab}
-                  onChange={(event) => setNewTab(event.target.checked)}
-                />
+                <Switch checked={newTab} onCheckedChange={setNewTab} />
                 Open in a new tab
               </label>
 
@@ -255,24 +250,25 @@ export function LinkDialog({ link, category, categories, onSaved, onClose }: Lin
                 <legend className="field-label">Icon</legend>
                 <div className="icon-current">
                   <LinkIcon src={preview} large />
-                  <button
+                  <Button
                     type="button"
                     className="button"
+                    variant="secondary"
                     onClick={() => fileInput.current?.click()}
                   >
                     <Upload aria-hidden="true" />
                     Upload
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
                     className="button"
-                    data-variant="ghost"
+                    variant="ghost"
                     disabled={preview === null}
                     onClick={() => setIcon({ kind: "none" })}
                   >
                     <ImageOff aria-hidden="true" />
                     Remove
-                  </button>
+                  </Button>
                   <input
                     ref={fileInput}
                     type="file"
@@ -287,7 +283,7 @@ export function LinkDialog({ link, category, categories, onSaved, onClose }: Lin
                 </div>
                 <div className="icon-search">
                   <Search aria-hidden="true" />
-                  <input
+                  <Input
                     className="input"
                     type="search"
                     aria-label="Search the icon libraries"
@@ -326,34 +322,34 @@ export function LinkDialog({ link, category, categories, onSaved, onClose }: Lin
             <div className="dialog-footer">
               {link &&
                 (confirmingDelete ? (
-                  <button
+                  <Button
                     type="button"
                     className="button"
-                    data-variant="danger"
+                    variant="destructive"
                     data-push=""
                     disabled={busy}
                     onClick={() => void run(() => api.deleteLink(link.id))}
                   >
                     Delete {link.name}
-                  </button>
+                  </Button>
                 ) : (
-                  <button
+                  <Button
                     type="button"
                     className="button"
-                    data-variant="ghost"
+                    variant="ghost"
                     data-danger=""
                     data-push=""
                     onClick={() => setConfirmingDelete(true)}
                   >
                     Delete
-                  </button>
+                  </Button>
                 ))}
-              <button type="button" className="button" onClick={close}>
+              <Button type="button" className="button" variant="secondary" onClick={close}>
                 Cancel
-              </button>
-              <button type="submit" className="button" data-variant="primary" disabled={busy}>
+              </Button>
+              <Button type="submit" className="button" variant="primary" disabled={busy}>
                 {link ? "Save" : "Add link"}
-              </button>
+              </Button>
             </div>
           </form>
         );

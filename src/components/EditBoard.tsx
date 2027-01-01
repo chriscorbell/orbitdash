@@ -1,3 +1,4 @@
+import { Button } from "@chriscorbell/motif";
 import {
   closestCorners,
   DndContext,
@@ -126,18 +127,18 @@ function IconButton({
   children: ReactNode;
 }) {
   return (
-    <button
+    <Button
       type="button"
       className="button"
-      data-variant="ghost"
-      data-icon-only=""
+      variant="ghost"
+      size="icon"
       aria-label={label}
       title={label}
       disabled={disabled}
       onClick={onClick}
     >
       {children}
-    </button>
+    </Button>
   );
 }
 

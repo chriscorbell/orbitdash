@@ -23,6 +23,8 @@
 
 ## Preview
 
+Orbitdash starts dark. The appearance menu offers Light, Dark, and System and saves your choice in this browser. Shared controls and themes come from [Motif](https://github.com/chriscorbell/motif).
+
 <img src=".github/images/preview.png" alt="orbitdash showing service cards in five columns of categories" />
 
 ## What it does

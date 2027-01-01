@@ -1,3 +1,4 @@
+import { Alert, Button, Skeleton, ThemePicker } from "@chriscorbell/motif";
 import { Check, FolderPlus, LayoutGrid, Pencil, Plus, X } from "lucide-react";
 import { lazy, startTransition, Suspense, useEffect, useState } from "react";
 import type { Category, Layout, Link } from "../shared/types.ts";
@@ -68,7 +69,8 @@ export function App() {
     setDialog({ kind: "link", link: null });
   }
 
-  const closeDialog = () => setDialog(null);
+  // A delayed exit must not dismiss a dialog opened by the next click.
+  const closeDialog = () => setDialog((current) => (current === dialog ? null : current));
   const isEmpty = board !== null && board.links.length === 0 && board.categories.length === 0;
 
   return (
@@ -78,70 +80,75 @@ export function App() {
           <img src="/orbitdash.svg" alt="" width={20} height={22} />
           orbitdash
         </span>
-        {board && !isEmpty && (
-          <div className="toolbar" key={editing ? "editing" : "viewing"}>
-            {editing ? (
-              <>
-                <button
+        <div className="commands">
+          <ThemePicker />
+          {board && !isEmpty && (
+            <div className="toolbar" key={editing ? "editing" : "viewing"}>
+              {editing ? (
+                <>
+                  <Button
+                    type="button"
+                    className="button"
+                    variant="secondary"
+                    aria-label="Add a link"
+                    onClick={() => setDialog({ kind: "link", link: null })}
+                  >
+                    <Plus aria-hidden="true" />
+                    <span className="label">Link</span>
+                  </Button>
+                  <Button
+                    type="button"
+                    className="button"
+                    variant="secondary"
+                    aria-label="Add a category"
+                    onClick={() => setDialog({ kind: "category", category: null })}
+                  >
+                    <FolderPlus aria-hidden="true" />
+                    <span className="label">Category</span>
+                  </Button>
+                  <Button
+                    type="button"
+                    className="button"
+                    variant="primary"
+                    onClick={() => setEditing(false)}
+                  >
+                    <Check aria-hidden="true" />
+                    Done
+                  </Button>
+                </>
+              ) : (
+                <Button
                   type="button"
                   className="button"
-                  aria-label="Add a link"
-                  onClick={() => setDialog({ kind: "link", link: null })}
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Edit the board"
+                  title="Edit the board"
+                  onPointerEnter={() => void loadEditBoard()}
+                  onFocus={() => void loadEditBoard()}
+                  onClick={() => setEditing(true)}
                 >
-                  <Plus aria-hidden="true" />
-                  <span className="label">Link</span>
-                </button>
-                <button
-                  type="button"
-                  className="button"
-                  aria-label="Add a category"
-                  onClick={() => setDialog({ kind: "category", category: null })}
-                >
-                  <FolderPlus aria-hidden="true" />
-                  <span className="label">Category</span>
-                </button>
-                <button
-                  type="button"
-                  className="button"
-                  data-variant="primary"
-                  onClick={() => setEditing(false)}
-                >
-                  <Check aria-hidden="true" />
-                  Done
-                </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                className="button"
-                data-variant="ghost"
-                data-icon-only=""
-                aria-label="Edit the board"
-                title="Edit the board"
-                onPointerEnter={() => void loadEditBoard()}
-                onFocus={() => void loadEditBoard()}
-                onClick={() => setEditing(true)}
-              >
-                <Pencil aria-hidden="true" />
-              </button>
-            )}
-          </div>
-        )}
+                  <Pencil aria-hidden="true" />
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
       </header>
 
       {notice && (
         <div className="notice" role="status">
           <span>{notice}</span>
-          <button
+          <Button
             type="button"
             className="button"
-            data-variant="ghost"
-            data-icon-only=""
+            variant="ghost"
+            size="icon"
             aria-label="Dismiss"
             onClick={() => setNotice(null)}
           >
             <X aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       )}
 
@@ -150,12 +157,23 @@ export function App() {
             edit mode loads instead of showing a fallback. */}
         <Suspense fallback={null}>
           {!board ? (
-            error && (
-              <div className="empty">
+            error ? (
+              <Alert className="board-error">
                 <p>The board couldn't be loaded. {error}</p>
-                <button type="button" className="button" onClick={() => void reload()}>
+                <Button
+                  type="button"
+                  className="button"
+                  variant="secondary"
+                  onClick={() => void reload()}
+                >
                   Try again
-                </button>
+                </Button>
+              </Alert>
+            ) : (
+              <div className="board-loading" role="status" aria-label="Loading board">
+                <Skeleton />
+                <Skeleton />
+                <Skeleton />
               </div>
             )
           ) : isEmpty ? (
@@ -164,10 +182,10 @@ export function App() {
                 <LayoutGrid />
               </span>
               <p className="empty-title">No links yet</p>
-              <button type="button" className="button" data-variant="primary" onClick={startAdding}>
+              <Button type="button" className="button" variant="primary" onClick={startAdding}>
                 <Plus aria-hidden="true" />
                 Add a link
-              </button>
+              </Button>
             </div>
           ) : editing ? (
             <EditBoard

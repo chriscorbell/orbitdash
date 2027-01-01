@@ -1,3 +1,4 @@
+import { Button, Input } from "@chriscorbell/motif";
 import { type FormEvent, useState } from "react";
 import type { Board, Category } from "../../shared/types.ts";
 import { api } from "../api.ts";
@@ -43,7 +44,7 @@ export function CategoryNameDialog({ category, onSaved, onClose }: NameDialogPro
           <form onSubmit={submit}>
             <label className="field">
               <span className="field-label">Name</span>
-              <input
+              <Input
                 className="input"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
@@ -58,12 +59,12 @@ export function CategoryNameDialog({ category, onSaved, onClose }: NameDialogPro
               </p>
             )}
             <div className="dialog-footer">
-              <button type="button" className="button" onClick={close}>
+              <Button type="button" className="button" variant="secondary" onClick={close}>
                 Cancel
-              </button>
-              <button type="submit" className="button" data-variant="primary" disabled={busy}>
+              </Button>
+              <Button type="submit" className="button" variant="primary" disabled={busy}>
                 {category ? "Rename" : "Add category"}
-              </button>
+              </Button>
             </div>
           </form>
         );
@@ -98,13 +99,13 @@ export function DeleteCategoryDialog({ category, linkCount, onSaved, onClose }: 
             </p>
           )}
           <div className="dialog-footer">
-            <button type="button" className="button" onClick={close} autoFocus>
+            <Button type="button" className="button" variant="secondary" onClick={close} autoFocus>
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               className="button"
-              data-variant="danger"
+              variant="destructive"
               disabled={busy}
               onClick={async () => {
                 setBusy(true);
@@ -118,7 +119,7 @@ export function DeleteCategoryDialog({ category, linkCount, onSaved, onClose }: 
               }}
             >
               Delete category
-            </button>
+            </Button>
           </div>
         </>
       )}

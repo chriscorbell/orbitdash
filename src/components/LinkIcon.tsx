@@ -1,7 +1,7 @@
 import { Globe } from "lucide-react";
 import { useIconTone } from "../useIconTone.ts";
 
-/** A link's icon in a fixed square. Icons too dark for the dark page are drawn in reverse. */
+/** A link's icon in a fixed square. Reverse monochrome icons when they blend into the current theme. */
 export function LinkIcon({ src, large = false }: { src: string | null; large?: boolean }) {
   const tone = useIconTone(src);
   return (

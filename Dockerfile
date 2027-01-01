@@ -2,7 +2,7 @@ FROM node:26-slim AS base
 WORKDIR /app
 COPY package.json ./
 RUN npm install -g "$(node -p "require('./package.json').packageManager.split('+')[0]")"
-COPY pnpm-lock.yaml ./
+COPY pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # Build the frontend with every dependency.
 FROM base AS build

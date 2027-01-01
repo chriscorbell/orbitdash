@@ -1,7 +1,6 @@
 /**
- * Icon tone: whether an icon would vanish on the dark page. A plain dark glyph ("dark") is drawn
- * in reverse; a colored logo with large dark parts ("mixed") gets a faint outline instead, so its
- * colors stay true.
+ * Reverse light glyphs on light surfaces and plain dark glyphs on dark surfaces.
+ * On dark surfaces, give mixed-color logos a faint outline to preserve their colors.
  */
 export type IconTone = "dark" | "mixed" | "light" | "normal";
 

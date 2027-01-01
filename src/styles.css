@@ -1,45 +1,38 @@
 :root {
-  color-scheme: dark;
-
-  /* shadcn/ui's default theme (Neutral base color), dark values; orbitdash is dark only. */
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-
-  /* Nested corners stay concentric: a row's radius is its panel's minus the panel's padding. */
-  --radius-panel: 14px;
+  --background: var(--mf-bg);
+  --foreground: var(--mf-text);
+  --card: var(--mf-surface);
+  --card-foreground: var(--mf-text);
+  --popover: var(--mf-surface);
+  --popover-foreground: var(--mf-text);
+  --primary: var(--mf-text);
+  --primary-foreground: var(--mf-inverse);
+  --secondary: var(--mf-base);
+  --muted: var(--mf-fill);
+  --muted-foreground: var(--mf-muted);
+  --accent: var(--mf-hover);
+  --destructive: var(--mf-danger);
+  --border: var(--mf-line);
+  --input: var(--mf-border);
+  --ring: var(--mf-accent);
+  --radius-panel: var(--mf-panel-radius);
   --panel-padding: 5px;
-  --radius-row: 9px;
-  --radius-control: 9px;
-  --radius-dialog: 18px;
-
-  --control-height: 34px;
-  --control-padding: 13px;
-
-  --shadow-pop:
-    inset 0 1px 0 oklch(1 0 0 / 5%), 0 0 0 1px var(--border), 0 24px 48px -12px oklch(0 0 0 / 65%);
-  /* Dialogs sit on a dimmed backdrop, so their shadow is softer and wider than a menu's. */
-  --shadow-dialog:
-    inset 0 1px 0 oklch(1 0 0 / 5%), 0 0 0 1px var(--border), 0 32px 64px -24px oklch(0 0 0 / 45%);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-row: calc(var(--radius-panel) - var(--panel-padding));
+  --radius-control: var(--mf-radius);
+  --control-height: 36px;
+  --control-padding: 14px;
+  --ease-out: var(--mf-ease);
+  --font-sans: var(--mf-font);
 }
-
+.commands {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+[data-motif="light"] .brand img {
+  filter: invert(1);
+}
 *,
 *::before,
 *::after {
@@ -52,7 +45,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--background);
+  background: var(--mf-grain), var(--background);
   color: var(--foreground);
   font: 400 14px/1.45 var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -77,19 +70,9 @@ fieldset {
   min-width: 0;
 }
 
-button,
-input {
+button:not(.mf-btn, .mf-switch, .mf-option) {
   font: inherit;
   color: inherit;
-}
-
-::selection {
-  background: color-mix(in oklch, var(--foreground) 25%, transparent);
-}
-
-:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
 }
 
 svg.lucide {
@@ -144,6 +127,26 @@ svg.lucide {
   animation: rise 260ms var(--ease-out);
 }
 
+.board-error {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.board-loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 20px;
+  animation: fade-in var(--mf-fade) var(--mf-ease) 150ms backwards;
+}
+
+.board-loading > * {
+  min-height: 128px;
+  border-radius: var(--radius-panel);
+}
+
 .empty {
   display: grid;
   justify-items: center;
@@ -180,91 +183,17 @@ svg.lucide {
   margin-top: 6px;
 }
 
-/* Buttons */
-
+.button[data-danger] {
+  color: var(--mf-danger);
+}
 .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  height: var(--control-height);
-  padding: 0 var(--control-padding);
-  border: 0;
-  border-radius: var(--radius-control);
-  background: color-mix(in oklch, var(--input) 30%, transparent);
-  box-shadow: inset 0 0 0 1px var(--input);
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease,
-    opacity 150ms ease,
-    scale 150ms var(--ease-out);
+  min-height: var(--control-height);
 }
-
-.button:hover:not(:disabled) {
-  background: color-mix(in oklch, var(--input) 50%, transparent);
-}
-
-.button:active:not(:disabled) {
-  scale: 0.97;
-}
-
-.button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.button[data-variant="primary"] {
-  background: var(--primary);
-  box-shadow: none;
-  color: var(--primary-foreground);
-}
-
-.button[data-variant="primary"]:hover:not(:disabled) {
-  background: color-mix(in oklch, var(--primary) 90%, transparent);
-}
-
-.button[data-variant="ghost"] {
-  background: transparent;
-  box-shadow: none;
-  color: var(--muted-foreground);
-}
-
-.button[data-variant="ghost"]:hover:not(:disabled) {
-  background: var(--accent);
-  color: var(--foreground);
-}
-
-.button[data-variant="danger"] {
-  background: color-mix(in oklch, var(--destructive) 60%, transparent);
-  box-shadow: none;
-  color: var(--foreground);
-}
-
-.button[data-variant="danger"]:hover:not(:disabled) {
-  background: color-mix(in oklch, var(--destructive) 70%, transparent);
-}
-
-.button[data-variant="ghost"][data-danger] {
-  color: var(--destructive);
-}
-
-.button[data-variant="ghost"][data-danger]:hover:not(:disabled) {
-  background: color-mix(in oklch, var(--destructive) 14%, transparent);
-  color: var(--destructive);
-}
-
-.button[data-icon-only] {
+.button[data-size="icon"] {
   width: var(--control-height);
-  padding: 0;
 }
-
-/* The lone edit button's glyph lines up with the right edge of the board below it. */
-.toolbar > .button[data-icon-only]:only-child {
-  margin-right: calc((16px - var(--control-height)) / 2);
+.category-actions .button {
+  min-height: 28px;
 }
 
 /* Board */
@@ -289,13 +218,13 @@ svg.lucide {
 .category {
   display: grid;
   gap: 6px;
-  animation-delay: calc(min(var(--i, 0), 10) * 45ms);
+  animation-delay: calc(min(var(--i, 0), 5) * 24ms);
 }
 
 /* The board rises in once per page load. Switching modes remounts it, which must not replay this. */
 main[data-intro] .category,
 main[data-intro] .link-grid {
-  animation: rise 520ms var(--ease-out) both;
+  animation: rise 240ms var(--ease-out) both;
 }
 
 .category-header {
@@ -310,13 +239,11 @@ main[data-intro] .link-grid {
 
 .category-name {
   overflow: hidden;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 540;
+  letter-spacing: -0.01em;
   color: var(--muted-foreground);
   text-overflow: ellipsis;
-  /* Uppercase has no descenders, so this centres the caps on the buttons beside them. */
   padding-top: 1px;
   white-space: nowrap;
 }
@@ -340,10 +267,8 @@ main[data-intro] .link-grid {
   gap: 1px;
   padding: var(--panel-padding);
   border-radius: var(--radius-panel);
-  background: var(--card);
-  box-shadow:
-    inset 0 0 0 1px var(--border),
-    0 1px 2px oklch(0 0 0 / 20%);
+  background: var(--mf-panel);
+  box-shadow: var(--mf-depth);
 }
 
 .link-grid,
@@ -432,13 +357,14 @@ a.link-card:focus-visible .link-go {
   transition: filter 200ms ease;
 }
 
-/* Dark logos (black glyphs, mostly) would vanish on the dark page, so they're drawn in reverse. */
-.link-icon[data-tone="dark"] img {
+/* Reverse glyphs that would disappear against their surface. */
+[data-motif="dark"] .link-icon[data-tone="dark"] img,
+[data-motif="light"] .link-icon[data-tone="light"] img {
   filter: invert(1) hue-rotate(180deg);
 }
 
 /* Colored logos with large dark parts keep their colors and get a hairline edge instead. */
-.link-icon[data-tone="mixed"] img {
+[data-motif="dark"] .link-icon[data-tone="mixed"] img {
   filter: drop-shadow(0 0 0.5px oklch(1 0 0 / 50%));
 }
 
@@ -485,7 +411,7 @@ a.link-card:focus-visible .link-go {
 .link-card[data-overlay] {
   cursor: grabbing;
   background: var(--popover);
-  box-shadow: var(--shadow-pop);
+  box-shadow: var(--mf-depth);
   color: var(--foreground);
   scale: 1.02;
 }
@@ -515,112 +441,16 @@ a.link-card:focus-visible .link-go {
     0 1px 2px oklch(0 0 0 / 20%);
 }
 
-/* Menus */
-
-.menu {
-  position: fixed;
-  inset: auto;
-  width: 196px;
-  margin: 0;
-  padding: var(--panel-padding);
-  border: 0;
-  /* Opens inset in a panel, so its corner nests inside the panel's. */
-  border-radius: var(--radius-row);
-  background: var(--popover);
-  box-shadow: var(--shadow-pop);
-  color: var(--foreground);
-}
-
-.menu:popover-open {
-  animation: menu-in 150ms var(--ease-out);
-}
-
-.menu-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  height: 32px;
-  padding: 0 9px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--card-foreground);
-  text-align: left;
-  cursor: pointer;
-}
-
-.menu-item svg.lucide {
-  color: var(--muted-foreground);
-}
-
-.menu-item:hover:not(:disabled),
-.menu-item:focus-visible {
-  background: var(--accent);
-  color: var(--foreground);
-  outline: none;
-}
-
-.menu-item:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.menu-item[data-danger],
-.menu-item[data-danger] svg.lucide {
-  color: var(--destructive);
-}
-
-.menu-item[data-danger]:hover,
-.menu-item[data-danger]:focus-visible {
-  background: color-mix(in oklch, var(--destructive) 14%, transparent);
-}
-
-.menu-separator {
-  height: 1px;
-  margin: 5px 4px;
-  background: var(--border);
-}
-
-/* Dialogs */
-
+/* Keep the dialog's fields scrollable and its footer within reach. */
 .dialog {
   width: min(27rem, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
   padding: 0;
-  border: 0;
-  border-radius: var(--radius-dialog);
-  background: var(--popover);
-  color: var(--foreground);
-  box-shadow: var(--shadow-dialog);
-  animation: dialog-in 240ms var(--ease-out);
-}
-
-/* Title, then fields, then footer: only the fields scroll when the screen is short. */
-.dialog[open] {
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-
 .dialog[data-wide] {
   width: min(34rem, calc(100vw - 32px));
-}
-
-.dialog::backdrop {
-  background: oklch(0 0 0 / 76%);
-  backdrop-filter: blur(4px);
-  animation: fade-in 240ms ease;
-}
-
-.dialog[data-closing] {
-  animation: dialog-out 140ms ease-in forwards;
-}
-
-.dialog[data-closing]::backdrop {
-  animation: fade-out 140ms ease-in forwards;
 }
 
 .dialog-body {
@@ -679,7 +509,7 @@ a.link-card:focus-visible .link-go {
   margin-right: auto;
 }
 
-.dialog-footer [data-push][data-variant="ghost"] {
+.dialog-footer [data-push][data-kind="ghost"] {
   margin-left: calc(-1 * var(--control-padding));
 }
 
@@ -709,32 +539,6 @@ a.link-card:focus-visible .link-go {
   color: var(--muted-foreground);
 }
 
-.input {
-  width: 100%;
-  height: 38px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: color-mix(in oklch, var(--input) 30%, transparent);
-  box-shadow: inset 0 0 0 1px var(--border);
-  transition: box-shadow 150ms ease;
-}
-
-.input:hover {
-  box-shadow: inset 0 0 0 1px var(--input);
-}
-
-.input::placeholder {
-  color: var(--muted-foreground);
-}
-
-.input:focus {
-  box-shadow:
-    inset 0 0 0 1px var(--ring),
-    0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent);
-  outline: none;
-}
-
 .input[type="search"]::-webkit-search-cancel-button {
   display: none;
 }
@@ -747,43 +551,6 @@ a.link-card:focus-visible .link-go {
   font-size: 13px;
   color: var(--card-foreground);
   cursor: pointer;
-}
-
-.switch {
-  position: relative;
-  flex-shrink: 0;
-  width: 30px;
-  height: 18px;
-  margin: 0;
-  border-radius: 999px;
-  background: color-mix(in oklch, var(--input) 80%, transparent);
-  appearance: none;
-  cursor: pointer;
-  transition: background-color 180ms ease;
-}
-
-.switch::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--foreground);
-  box-shadow: 0 1px 2px oklch(0 0 0 / 35%);
-  transition:
-    translate 200ms var(--ease-out),
-    background-color 180ms ease;
-}
-
-.switch:checked {
-  background: var(--primary);
-}
-
-.switch:checked::before {
-  background: var(--primary-foreground);
-  translate: 12px 0;
 }
 
 .form-error {
@@ -883,7 +650,8 @@ a.link-card:focus-visible .link-go {
   object-fit: contain;
 }
 
-.icon-option[data-tone="dark"] img {
+[data-motif="dark"] .icon-option[data-tone="dark"] img,
+[data-motif="light"] .icon-option[data-tone="light"] img {
   filter: invert(1) hue-rotate(180deg);
 }
 
@@ -937,36 +705,6 @@ a.link-card:focus-visible .link-go {
 @keyframes fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    translate: 0 10px;
-    scale: 0.97;
-  }
-}
-
-@keyframes dialog-out {
-  to {
-    opacity: 0;
-    translate: 0 4px;
-    scale: 0.98;
-  }
-}
-
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    translate: 0 -4px;
-    scale: 0.97;
   }
 }
 
@@ -1032,7 +770,7 @@ a.link-card:focus-visible .link-go {
     margin-block: -12px;
   }
 
-  .menu-item {
+  .mf-menu .mf-option {
     height: 42px;
     font-size: 14px;
   }
@@ -1099,10 +837,9 @@ a.link-card:focus-visible .link-go {
     margin-bottom: 8px;
   }
 
-  /* The bright Done button sits right behind a phone dialog's corner. */
-  .dialog::backdrop {
-    background: oklch(0 0 0 / 92%);
-    backdrop-filter: none;
+  .commands,
+  .toolbar {
+    gap: 4px;
   }
 
   /* Icon-only on phones, and square like the other icon buttons. */

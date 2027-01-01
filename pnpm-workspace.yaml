@@ -1,0 +1,3 @@
+# Only this first-party release was verified against the GitHub release archive.
+minimumReleaseAgeExclude:
+  - "@chriscorbell/motif@1.0.0"

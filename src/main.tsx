@@ -1,11 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/geist";
+import { ThemeProvider } from "@chriscorbell/motif";
+import "@chriscorbell/motif/styles.css";
 import "./styles.css";
 import { App } from "./App.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <ThemeProvider storageKey="orbitdash.theme">
+      <App />
+    </ThemeProvider>
   </StrictMode>
 );
