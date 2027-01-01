@@ -1,8 +1,8 @@
-FROM node:24-slim AS base
-ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-RUN corepack enable
+FROM node:26-slim AS base
 WORKDIR /app
-COPY package.json pnpm-lock.yaml ./
+COPY package.json ./
+RUN npm install -g "$(node -p "require('./package.json').packageManager.split('+')[0]")"
+COPY pnpm-lock.yaml ./
 
 # Build the frontend with every dependency.
 FROM base AS build
@@ -17,7 +17,7 @@ RUN pnpm build
 FROM base AS prod-deps
 RUN pnpm install --frozen-lockfile --prod
 
-FROM node:24-slim
+FROM node:26-slim
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000

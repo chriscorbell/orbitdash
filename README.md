@@ -92,7 +92,7 @@ The 1.x environment variables, the host and Docker socket mounts, and the `backu
 
 ## Development
 
-Requires Node.js 24 and pnpm.
+Requires Node.js 24+ (Node 26 LTS in Docker and CI) and pnpm.
 
 ```bash
 pnpm install
